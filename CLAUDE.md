@@ -5,16 +5,20 @@
 - **Answer precisely and briefly.** Elaborate only when asked.
 - **Answer only when more than 90% confident; never hallucinate.** Otherwise check first, or say it is not known.
 - **After every critical change, update this file** without asking, and say which section changed. Critical means it makes something here wrong or incomplete: files added/renamed/reorganized, a new convention adopted, git/LFS setup changed. Keep this file lean.
+- **Always prepare an animated GLB for every design**, showing both the assembly and the motion, and rebuild it after every change to the `.scad`. See [Animated GLB](#animated-glb).
 
 ## Repository nature
 
 I'm going to design different 3D models for my 3D printing business. This repo tracks those designs.
 
-No designs yet, and no build system, tests or dependencies — do not fabricate commands for them.
+No build system or tests — do not fabricate commands for them. `tools/` needs Python with `numpy` and `trimesh`.
 
 ## Layout
 
-Only `CLAUDE.md` and `.gitattributes` so far. No folder convention has been chosen; record it here when the first design lands.
+One folder per design, named in kebab-case: `<design>/<design>.scad` is the source, next to its exported STLs (`<design>-<part>.stl`) and Bambu projects (`<design>.3mf`, `<design>-test.3mf` for the test piece), and its animation (`<design>.motion.json` → `<design>.glb`). Re-export them after every change to the `.scad`.
+
+- `fuel-bill-wallet/` — hinged case for fuel bills in a car armrest; prints in place, no supports. Not test-printed yet.
+- `tools/scad_to_glb.py` — builds the animated GLB for any design.
 
 ## Design tools
 
@@ -36,6 +40,16 @@ Two installed plugins do the OpenSCAD work. Run their scripts with `python`, not
 
 Where a skill disagrees with this file, **this file wins** — the clearances below in particular. `3d-print-designer` also calls for design reviews by sub-agents: **ask before running any**.
 
+### Animated GLB
+
+```
+python tools/scad_to_glb.py <design>/<design>.scad
+```
+
+- It exports the `.scad`'s `part` values named in `<design>.motion.json` and animates them; the script's header documents the keys. Use one clip: parts coming together first, then the product in use.
+- Pivots and bend boxes in the JSON are plain numbers, so update them when the geometry moves.
+- Check frames in a three.js viewer before handing over. VTK's importer ignores bending (morph targets).
+
 ## Printer and design defaults
 
 Bambu Lab **H2D** with AMS 2, 0.4 mm nozzle. Mostly PLA, PETG and ASA. Sliced in Bambu Studio.
@@ -55,5 +69,5 @@ Defaults, unless a design has a reason to differ:
 Remote `github.com/shivamchudasama/Designs_3DPrinting`, default branch `main`.
 
 - The repo is **public**: anything pushed is visible to everyone, history included. There is no license file.
-- Binaries are tracked with **Git LFS** (`.gitattributes` routes `*.stl`, `*.3mf`, `*.pdf`). A new binary extension needs a `.gitattributes` entry **before** its first commit, or it lands in history as a full blob.
+- Binaries are tracked with **Git LFS** (`.gitattributes` routes `*.stl`, `*.3mf`, `*.pdf`, `*.glb`). A new binary extension needs a `.gitattributes` entry **before** its first commit, or it lands in history as a full blob.
 - `*.png` is a **deliberate exception** — small doc images are cheaper as ordinary blobs than as LFS storage/bandwidth, which is the scarce resource (free tier: 1 GB storage, 1 GB/month).
