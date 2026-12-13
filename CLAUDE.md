@@ -29,6 +29,15 @@ Only `CLAUDE.md` and `.gitattributes` so far. No folder convention has been chos
 - BOSL2 is available (`include <BOSL2/std.scad>`); it resolves through the `OPENSCADPATH` environment variable, not OpenSCAD's own library folder.
 - The `text-to-cad:cad` skill writes build123d Python, not OpenSCAD. Use it only when asked, or for what OpenSCAD cannot do (e.g. STEP export).
 
+### Skills
+
+Two installed plugins do the OpenSCAD work. Run their scripts with `python`, not `python3` (on this PC that is an MSYS Python without the packages).
+
+- **`3d-print-designer`** — functional parts. Run its `verify-model.py` on every model with `--build-volume 325x320x320`, and export Bambu projects with `--printer H2D`. For ASA add `--filament "Bambu ASA @BBL H2D 0.4 nozzle"`; it has no ASA guide of its own.
+- **`gridfinity-workshop`** — Gridfinity bins, baseplates and photo-traced tool bins. Set `OPENSCAD="C:/Program Files/OpenSCAD (Nightly)/openscad.com"` for its scripts; the library is in `~/gridfinity_extended_openscad`. Do not run its `setup_env.sh`: it installs a second OpenCV over the existing one.
+
+Where a skill disagrees with this file, **this file wins** — the clearances below in particular. `3d-print-designer` also calls for design reviews by sub-agents: **ask before running any**.
+
 ## Printer and design defaults
 
 Bambu Lab **H2D** with AMS 2, 0.4 mm nozzle. Mostly PLA, PETG and ASA. Sliced in Bambu Studio.
