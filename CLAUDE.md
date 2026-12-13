@@ -1,12 +1,10 @@
 # CLAUDE.md
 
-## Routine
+## Rules
 
-After a **significant change** — one that makes something in this file wrong or incomplete (files added/renamed/reorganized, a new convention adopted, git/LFS setup changed) — say which section is affected and ask:
-
-> Would you like to modify `CLAUDE.md` accordingly?
-
-Do not ask on turns that change nothing here (questions, inspection, small edits that fit existing conventions). Keep this file lean — only what's needed to understand the repo.
+- **Answer precisely and briefly.** Elaborate only when asked.
+- **Answer only when more than 90% confident; never hallucinate.** Otherwise check first, or say it is not known.
+- **After every critical change, update this file** without asking, and say which section changed. Critical means it makes something here wrong or incomplete: files added/renamed/reorganized, a new convention adopted, git/LFS setup changed. Keep this file lean.
 
 ## Repository nature
 
