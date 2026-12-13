@@ -18,6 +18,17 @@ No designs yet, and no build system, tests or dependencies — do not fabricate 
 
 Only `CLAUDE.md` and `.gitattributes` so far. No folder convention has been chosen; record it here when the first design lands.
 
+## Design tools
+
+**Use OpenSCAD for all parametric designs.** CLI, with the fast Manifold backend:
+
+```
+"C:/Program Files/OpenSCAD (Nightly)/openscad.com" --backend=Manifold -o part.stl part.scad
+```
+
+- BOSL2 is available (`include <BOSL2/std.scad>`); it resolves through the `OPENSCADPATH` environment variable, not OpenSCAD's own library folder.
+- The `text-to-cad:cad` skill writes build123d Python, not OpenSCAD. Use it only when asked, or for what OpenSCAD cannot do (e.g. STEP export).
+
 ## Git
 
 Remote `github.com/shivamchudasama/Designs_3DPrinting`, default branch `main`.
