@@ -24,7 +24,7 @@ Knob, two racks, two springs, front_plate_1f, one runner, one slide bar and one 
 
 ## Assembly
 
-1. Set both springs on the front plate's posts. Push the knob in from behind with the grip lying flat, bumps in its notches.
+1. Set both springs on the front plate's D-shaped posts, open side of the notch towards the knob. Push the knob in from behind with the grip lying flat, bumps in its notches.
 2. Lay the racks in the channels in the drawer's front wall: the top one with its thin tongue to the left, the bottom one with its tongue to the right, teeth facing each other, tongues level with the ends of their channels pulled 15 mm inside the drawer's sides.
 3. Slide the two bars into the drawer's side slots from the front, stepped-down end forward.
 4. Put the front plate on, grip still flat, so the knob's gear drops between the racks. Turn the grip: both tongues should come out of the drawer's sides. Drive the screws from inside the drawer.

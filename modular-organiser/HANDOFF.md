@@ -103,7 +103,7 @@ Two numbers at the top of `s3.py` tune the fit: `FIT` (0.30 mm, sliding parts) a
 | Kickstarter 6.2 | Newest prototypes with printed sizes |
 | Kickstarter hardware list | M4 bolts 14 to 20 mm (fronts), M6 bolts 40 to 60 mm (roof handle) |
 | [USSA product page](https://www.ussadesign.com/products/vault) | The same charts at higher resolution |
-| [Design video](https://www.youtube.com/watch?v=QstEkNJhJKo) | 0:52 named prototypes, 4:01 key and current design, 4:16 clip and latch plates in clear plastic, 4:56 old and new clip, 20:35 pads, 21:11 old and new runner |
+| [Design video](https://www.youtube.com/watch?v=QstEkNJhJKo) | 0:52 named prototypes, 3:12 spring with its D-shaped notch and post, 4:01 key and current design, 4:16 clip and latch plates in clear plastic, 4:56 old and new clip, 20:35 pads, 21:11 old and new runner |
 | [Instagram reel](https://www.instagram.com/p/DeFMEN2KFCo/) | The older prototype only. The clip's outline was traced from it at 34.9 s |
 
 **Published S3 sizes (mm):** width 164.8, length 146, heights 47 / 95 / 191, inside (H x L x W) 35 / 83 / 179 x 134 x 125. The model matches all of them.
@@ -126,6 +126,7 @@ Axes in `s3.py`: x across, y back from the front (front plate y -9 to 0, shell 0
 
 - **Lock, two layers.** A quarter turn (1) puts the oval into slots in the shell's floor and roof, and (2) drives two toothed racks 18.85 mm sideways, behind ribs in the shell's side walls. Gear: module 1.2, 20 teeth. The oval's toothed flanks let it pass between the racks when the front is fitted. On 2F and 4F the oval reaches only the floor.
 - **Knob.** One printed piece: oval, gear, notched disc, grip blade. A cap is tapped onto the blade. The disc is wider than the hole in the front plate, which holds the knob in. Two springs press bumps into the disc's four notches.
+- **Springs.** Four pleats and a tapered one. An open D-shaped notch sits on a D-shaped post on the front plate, flat side towards the knob. Pleats 3.9 mm thick, 6 mm apart, measured from the maker's pictures (about 0.3 mm uncertain). By a simple beam estimate for PETG (2 GPa), about 8 N to push one bump out of its notch, at about 0.5 % strain.
 - **Drawer travel.** The bar in the drawer's side slides 54 mm in the runner until a springy finger catches it. Then the runner slides 83.5 mm in the shell until the orange key stops it: 137.6 mm in all. Prising out the keys frees the drawer.
 - **Stacking.** Set a module 33 mm too far forward, slide it back, and the clip's barbs snap behind the latch plates. Leaning edges stop it lifting. Fins at the back stop it sliding too far. The ring is meant to release it, which is untested.
 - **Roof.** Uses the same joint and clip. Its top is a 3 x 3 Gridfinity grid. The handle stands on three Gridfinity feet, held by two M6 x 40 button-head screws from below.
@@ -142,6 +143,7 @@ Axes in `s3.py`: x across, y back from the front (front plate y -9 to 0, shell 0
 
 - The reel shows an older prototype, not the product. Do not take S3 sizes from it.
 - The Kickstarter "Step 1, print all parts" photo shows a **larger module** (about M5), not S3. Reading it as S3 put the latch plates too close together until section 6.2 exposed it.
+- The spring first had a closed round hole and one pleat too few, though section 6.2 shows an open notch. Fixed on 2026-12-18. Compare outlines with the picture, not only overall sizes.
 - The renders are not true isometric views. Sizes read from them are rough, so prefer printed figures and the front x-ray.
 - Section 6.2 is one looping animation with a tile per part. Its tiles do not all loop in step, and there are no visible dates. "Newest" was judged from the order, the video's OLD and NEW labels, and the finished product.
 

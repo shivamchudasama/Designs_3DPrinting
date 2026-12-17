@@ -342,24 +342,37 @@ def cap_shape():
     return done(c, "grip_cap", GREY)
 
 
-BOLT, BOSS = 52.4, 6.5
+BOLT, BOSS, FLAT = 52.4, 6.5, 4.0                      # screw position, post radius, and the post's flat side facing the knob
 
 
 def spring_shape():
-    """Newest spring: 37.5 mm wide, thick pleats, last one tapered with a bump that drops into the knob's notches."""
+    """Newest spring: an open D-shaped notch sits on the front plate's post, then four thick pleats and a tapered one
+    with a bump that drops into the knob's notches. Pleats, slots and notch are measured from the maker's pictures."""
     y0, y1, hz = -5.95, -.5, 18.65
-    s = rr_y(KX-62.45, KX-39.8, ZC-hz, ZC+hz, 2.5, y0, y1) - cyl_y(KX-BOLT, ZC, BOSS+PRESS, y0-1, y1+1)
-    xs, t = [KX - d for d in (35.9, 30.5, 25.1)], 3.6
     lo, hi = ZC-hz, ZC+hz
-    add = [box(KX-41, xs[0]+t/2, y0, y1, lo, lo+t)]
-    for x in xs:
-        add.append(box(x-t/2, x+t/2, y0, y1, lo+t/2, hi-t/2))
-    add += [rr_y(xs[0]-t/2, xs[1]+t/2, hi-t, hi, 1.7, y0, y1),
-            rr_y(xs[1]-t/2, xs[2]+t/2, lo, lo+t, 1.7, y0, y1)]
-    x3 = KX - 19.9                                                           # last pleat, tapering towards its free end
-    add += [rr_y(xs[2]-t/2, x3+1.6, hi-t, hi, 1.7, y0, y1),
-            py([(x3-1.8, hi-t/2), (x3-1.0, ZC-9), (x3+.9, ZC-9), (x3+1.6, hi-t/2)], y0, y1)]
-    s = s.fuse(*add, cyl_y(KX-DISC_R-.15, ZC, 2.3, y0, y1))
+    t, pitch, slot, ro = 3.9, 6.0, 2.8, 4.95                                 # pleat, spacing, slot at the block, outer bend radius
+    edge = KX - BOLT + FLAT                                                  # the block's front, level with the post's flat side
+    xs = [edge + slot + t/2 + pitch*k for k in range(4)]
+    x4 = KX - 19.85                                                          # last pleat, where it starts
+
+    def bend(xa, xb, up):
+        """Half ring joining two pleats."""
+        c, z = (xa+xb)/2, (hi-ro if up else lo+ro)
+        r = (xb-xa)/2
+        ring = cyl_y(c, z, r+t/2, y0, y1) - cyl_y(c, z, r-t/2, y0-1, y1+1)
+        return ring & (box(c-10, c+10, y0, y1, z, z+10) if up else box(c-10, c+10, y0, y1, z-10, z))
+
+    block = rr_y(KX-62.45, edge, lo, hi, 2.5, y0, y1)
+    block += rr_y(KX-62.45, xs[0]+t/2, lo, lo+12, 2.5, y0, y1) - box(edge, KX, y0-1, y1+1, lo+6, hi)
+    block -= rr_y(edge, edge+slot, lo+t, hi+5, slot/2-.01, y0-1, y1+1)
+    block -= cyl_y(KX-BOLT, ZC, BOSS+PRESS, y0-1, y1+1)
+    tips = [e for e in block.edges().filter_by(bd.Axis.Y) if abs(e.center().X-edge) < .01 and abs(e.center().Z-ZC) < BOSS]
+    assert len(tips) == 2, "the notch should open on the pleat side"
+    block = bd.fillet(tips, .6)
+    add = [box(x-t/2, x+t/2, y0, y1, lo+ro, hi-ro) for x in xs]
+    add += [bend(xs[0], xs[1], True), bend(xs[1], xs[2], False), bend(xs[2], xs[3], True), bend(xs[3], x4, False),
+            py([(x4-t/2, lo+ro), (KX-20.9, ZC+9), (KX-19.0, ZC+9), (x4+t/2, lo+ro)], y0, y1)]
+    s = block.fuse(*add, cyl_y(KX-DISC_R-.15, ZC, 2.3, y0, y1))
     s -= cyl_y(KX, ZC, DISC_R+.25, y0-1, y1+1) - cyl_y(KX-DISC_R-.15, ZC, 2.3, y0-2, y1+2)
     return done(s, "spring", ORANGE)
 
@@ -389,7 +402,9 @@ def plate_shape(n=1):
     p -= cyl_y(KX, ZC, DISC_R+.5, -6.4, 1)
     p -= cyl_y(KX, ZC, HOLE_R+.25, -PT-1, 0)
     for x, z in bolts(n):
-        p = p.fuse(cyl_y(x, z, BOSS, -7, 0))
+        side = 1 if x < KX else -1                                           # the two posts that hold springs are D-shaped, flat towards the knob
+        post = cyl_y(x, z, BOSS, -7, 0)
+        p = p.fuse(post - box(*sorted((x+side*FLAT, x+side*10)), -6.4, 1, z-10, z+10) if z == ZC else post)
     p -= py(label_outline(), -PT-1, -PT+LD)                                  # nameplate slot
     marks = [engrave_ring(KX+28.2, ZC), box(KX+HOLE_R-.5, KX+23.2, -PT-1, -PT+.6, ZC-.4, ZC+.4), engrave_ring(KX+BOLT, ZC)]
     if n > 1:
