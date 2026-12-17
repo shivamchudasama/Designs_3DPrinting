@@ -18,6 +18,7 @@ No build system or tests — do not fabricate commands for them. `tools/` needs 
 One folder per design, named in kebab-case: `<design>/<design>.scad` is the source, next to its exported STLs (`<design>-<part>.stl`) and Bambu projects (`<design>.3mf`, `<design>-test.3mf` for the test piece), and its animation (`<design>.motion.json` → `<design>.glb`). Re-export them after every change to the `.scad`.
 
 - `fuel-bill-wallet/` — hinged case for fuel bills in a car armrest, held shut by two 5 × 2 mm magnets; prints in place, no supports, one pause for the magnets. Not test-printed yet.
+- `modular-organiser/` — stackable drawer organiser, hobby use only; current work is in `Model_S3/`. Made in build123d, so the OpenSCAD and `motion.json` rules do not apply. **Deliberately uncommitted: ask before committing or pushing it.** Its `HANDOFF.md` carries context across long or heavy sessions. It is large, so **read it only when the task cannot be done without that earlier context**, and then only the section needed. Keep it current when the design changes.
 - `tools/scad_to_glb.py` — builds the animated GLB for any design.
 - `tools/add_pause.py` — adds a print pause to a Bambu project, for parts that go in mid-print. Run it after **every** re-export of such a `.3mf`; the export drops the pause.
 
