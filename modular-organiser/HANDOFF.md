@@ -18,7 +18,7 @@ What the user asked for and decided:
 
 **Nothing has been printed yet.** Every check so far was done on screen.
 
-**Git:** this repo is public too. `modular-organiser/` was committed locally on 2026-12-18 but is deliberately not pushed, because it is a close copy of a paid design. Ask before pushing any branch that contains it. `sketch_v1.png` and the first version of the sketch script were pushed earlier to the Instagram repo and remain in its history.
+**Git:** this repo is public too. `modular-organiser/` was committed and pushed to `main` on 2026-12-18 at the user's request, so it is public. `sketch_v1.png` and the first version of the sketch script were pushed earlier to the Instagram repo and remain in its history.
 
 ## 2. Files
 
